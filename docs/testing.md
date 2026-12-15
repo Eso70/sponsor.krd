@@ -189,6 +189,15 @@ pnpm --filter frontend build
 
 ## End-to-end suite
 
+Backend unit specs are independent of the developer's shell.
+`backend/test/unit-environment.ts` removes every variable declared in
+`.env.example` and pins `NODE_ENV=test` before each spec file loads, because
+Nest's `ConfigService` reads `process.env` ahead of the values a spec passes to
+it. A terminal that exports the root `.env` therefore cannot change results.
+`app.module.di.spec.ts` loads `AppModule` (whose `ConfigModule.forRoot` copies
+`.env` into `process.env`) only after a snapshot and restores it afterwards,
+so later spec files in the same Jest worker are unaffected.
+
 `pnpm test:e2e` needs no environment set up by hand.
 `backend/test/e2e-environment.ts` runs before any module loads and resolves
 what the suite depends on:

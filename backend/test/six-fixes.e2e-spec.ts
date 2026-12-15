@@ -359,6 +359,37 @@ describe('remaining audit fixes with PostgreSQL, Redis and HTTP', () => {
         [admin, conversation],
       );
     }
+    // The deleted tenant's own owner, with Google login and signup history,
+    // plus a member who also belongs to the other tenant and must survive.
+    const [ownerUser, sharedUser] = (
+      await db.query<{ id: string }>(
+        "INSERT INTO users(email,display_name) VALUES('six-owner@example.com','Owner'),('six-shared@example.com','Shared') RETURNING id",
+      )
+    ).rows.map((row) => row.id);
+    await db.query(
+      "INSERT INTO business_memberships(business_id,user_id,role) VALUES($1,$2,'owner'),($1,$3,'member'),($4,$3,'owner')",
+      [owner, ownerUser, sharedUser, foreignOwner],
+    );
+    await db.query(
+      "INSERT INTO user_identities(user_id,provider,provider_subject,provider_email) VALUES($1,'google','six-owner-subject','six-owner@example.com'),($2,'google','six-shared-subject','six-shared@example.com')",
+      [ownerUser, sharedUser],
+    );
+    const invitation = (
+      await db.query<{ id: string }>(
+        "INSERT INTO business_signup_invitations(token_hash,email,expires_at,created_by,consumed_at) VALUES('six-owner-invite','six-owner@example.com',now()+interval '1 day',$1,now()) RETURNING id",
+        [admin],
+      )
+    ).rows[0].id;
+    const application = (
+      await db.query<{ id: string }>(
+        "INSERT INTO business_signup_applications(invitation_id,user_id,business_id,status,owner_name,owner_email) VALUES($1,$2,$3,'approved','Owner','six-owner@example.com') RETURNING id",
+        [invitation, ownerUser, owner],
+      )
+    ).rows[0].id;
+    await db.query(
+      "INSERT INTO business_signup_application_events(application_id,actor_type,event_type) VALUES($1,'system','approved')",
+      [application],
+    );
     const cache = { clearBusinessSessions: jest.fn(), del: jest.fn() };
     const service = new BusinessAdministrationService(
       adapter,
@@ -368,10 +399,13 @@ describe('remaining audit fixes with PostgreSQL, Redis and HTTP', () => {
         deleteUnreferencedFromValues: async () => undefined,
       } as never,
     );
+    const remaining = async (table: string, column: string, value: string) =>
+      (await db.query(`SELECT 1 FROM ${table} WHERE ${column}=$1`, [value]))
+        .rows.length;
     await db.query(
       "CREATE FUNCTION reject_fixture_delete() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'Fixture deletion failure'; END $$; CREATE TRIGGER reject_fixture_delete BEFORE DELETE ON businesses FOR EACH ROW EXECUTE FUNCTION reject_fixture_delete()",
     );
-    await expect(service.deleteBusiness(owner, admin)).rejects.toThrow(
+    await expect(service.deleteBusiness(owner)).rejects.toThrow(
       'Fixture deletion failure',
     );
     expect(
@@ -391,15 +425,47 @@ describe('remaining audit fixes with PostgreSQL, Redis and HTTP', () => {
       ).rows,
     ).toHaveLength(1);
     expect(cache.clearBusinessSessions).not.toHaveBeenCalled();
+    // The failed deletion rolled back the owner's account and history too.
+    expect(await remaining('users', 'id', ownerUser)).toBe(1);
+    expect(
+      await remaining('business_signup_applications', 'id', application),
+    ).toBe(1);
     await db.query(
       'DROP TRIGGER reject_fixture_delete ON businesses; DROP FUNCTION reject_fixture_delete()',
     );
-    await expect(service.deleteBusiness(owner, admin)).resolves.toMatchObject({
+    await expect(service.deleteBusiness(owner)).resolves.toMatchObject({
       success: true,
     });
     expect(
       (await db.query('SELECT id FROM businesses WHERE id=$1', [owner])).rows,
     ).toHaveLength(0);
+    // Nothing tied only to the deleted tenant survives.
+    expect(await remaining('users', 'id', ownerUser)).toBe(0);
+    expect(await remaining('user_identities', 'user_id', ownerUser)).toBe(0);
+    expect(
+      await remaining('business_signup_applications', 'id', application),
+    ).toBe(0);
+    expect(
+      await remaining(
+        'business_signup_application_events',
+        'application_id',
+        application,
+      ),
+    ).toBe(0);
+    expect(
+      await remaining('business_signup_invitations', 'id', invitation),
+    ).toBe(0);
+    // A member of another tenant keeps their account and other membership.
+    expect(await remaining('users', 'id', sharedUser)).toBe(1);
+    expect(await remaining('user_identities', 'user_id', sharedUser)).toBe(1);
+    expect(
+      (
+        await db.query(
+          'SELECT 1 FROM business_memberships WHERE user_id=$1 AND business_id=$2',
+          [sharedUser, foreignOwner],
+        )
+      ).rows,
+    ).toHaveLength(1);
     expect(
       (
         await db.query(

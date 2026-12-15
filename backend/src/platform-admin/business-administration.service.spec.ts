@@ -5,12 +5,16 @@ import { StorageService } from '../storage/storage.service';
 import { BusinessAdministrationService } from './business-administration.service';
 
 describe('BusinessAdministrationService', () => {
-  it('closes the approved application and deletes its business atomically', async () => {
-    const clientQuery = jest.fn(async (sql: string) =>
-      sql.includes('SELECT id FROM businesses')
-        ? { rows: [{ id: 'business-1' }], rowCount: 1 }
-        : { rows: [], rowCount: 1 },
-    );
+  it('deletes the business, its signup history and its exclusive owner atomically', async () => {
+    const clientQuery = jest.fn(async (sql: string) => {
+      if (sql.includes('SELECT id FROM businesses'))
+        return { rows: [{ id: 'business-1' }], rowCount: 1 };
+      if (sql.includes('SELECT person.user_id'))
+        return { rows: [{ user_id: 'user-1' }], rowCount: 1 };
+      if (sql.includes('DELETE FROM business_signup_applications'))
+        return { rows: [{ invitation_id: 'invite-1' }], rowCount: 1 };
+      return { rows: [], rowCount: 1 };
+    });
     const database = {
       query: jest.fn(async (sql: string) =>
         sql.includes('FROM businesses a')
@@ -47,33 +51,42 @@ describe('BusinessAdministrationService', () => {
       {} as never,
     );
 
-    await expect(
-      service.deleteBusiness('business-1', 'admin-1'),
-    ).resolves.toEqual({
+    await expect(service.deleteBusiness('business-1')).resolves.toEqual({
       success: true,
     });
     expect(database.transaction).toHaveBeenCalledTimes(1);
-    expect(clientQuery).toHaveBeenNthCalledWith(
-      2,
-      expect.stringContaining("SET status = 'deleted', business_id = NULL"),
-      ['business-1', 'admin-1'],
+    const statements = clientQuery.mock.calls.map(([sql]) => sql);
+    const position = (fragment: string) =>
+      statements.findIndex((sql) => sql.includes(fragment));
+    // Only members of no other business are removed with the tenant.
+    expect(statements[position('SELECT person.user_id')]).toContain(
+      'other.business_id <> $1',
     );
-    expect(clientQuery).toHaveBeenNthCalledWith(
-      4,
-      expect.stringContaining('DELETE FROM businesses'),
-      ['business-1'],
+    expect(clientQuery).toHaveBeenCalledWith(
+      expect.stringContaining('DELETE FROM business_signup_applications'),
+      ['business-1', ['user-1']],
     );
-    expect(clientQuery.mock.calls[1][0]).toContain(
-      'requested_subdomain = NULL',
+    expect(clientQuery).toHaveBeenCalledWith(
+      expect.stringContaining('DELETE FROM business_signup_invitations'),
+      [['invite-1']],
     );
-    expect(clientQuery.mock.calls[1][0]).toContain(
-      'business_name = NULL, phone = NULL',
+    expect(clientQuery).toHaveBeenCalledWith(
+      expect.stringContaining('DELETE FROM users'),
+      [['user-1']],
     );
-    expect(clientQuery.mock.calls[1][0]).toContain("'business_deleted'");
-    expect(clientQuery).toHaveBeenNthCalledWith(
-      3,
-      expect.stringContaining('DELETE FROM communication_conversations'),
-      ['business-1'],
+    expect(statements.some((sql) => sql.includes("status = 'deleted'"))).toBe(
+      false,
+    );
+    // Applications go before the business and users after it, so no
+    // RESTRICT reference outlives its parent inside the transaction.
+    expect(position('DELETE FROM business_signup_applications')).toBeLessThan(
+      position('DELETE FROM businesses'),
+    );
+    expect(position('DELETE FROM communication_conversations')).toBeLessThan(
+      position('DELETE FROM businesses'),
+    );
+    expect(position('DELETE FROM businesses')).toBeLessThan(
+      position('DELETE FROM users'),
     );
     expect(database.transaction.mock.invocationCallOrder[0]).toBeLessThan(
       redis.clearBusinessSessions.mock.invocationCallOrder[0],
@@ -84,12 +97,54 @@ describe('BusinessAdministrationService', () => {
     storage.deleteUnreferencedFromValues.mockClear();
     database.transaction.mockRejectedValueOnce(new Error('Deletion failed'));
 
-    await expect(
-      service.deleteBusiness('business-1', 'admin-1'),
-    ).rejects.toThrow('Deletion failed');
+    await expect(service.deleteBusiness('business-1')).rejects.toThrow(
+      'Deletion failed',
+    );
     expect(redis.clearBusinessSessions).not.toHaveBeenCalled();
     expect(redis.del).not.toHaveBeenCalled();
     expect(storage.deleteUnreferencedFromValues).not.toHaveBeenCalled();
+  });
+
+  it('keeps an owner who still belongs to another business', async () => {
+    const clientQuery = jest.fn(async (sql: string) => {
+      if (sql.includes('SELECT id FROM businesses'))
+        return { rows: [{ id: 'business-1' }], rowCount: 1 };
+      return { rows: [], rowCount: 1 };
+    });
+    const service = new BusinessAdministrationService(
+      {
+        query: jest.fn(async (sql: string) =>
+          sql.includes('FROM businesses a')
+            ? { rows: [{ subdomain: 'acme' }] }
+            : { rows: [] },
+        ),
+        transaction: jest.fn(
+          async (work: (client: { query: typeof clientQuery }) => unknown) =>
+            work({ query: clientQuery }),
+        ),
+      } as never,
+      {
+        clearBusinessSessions: jest.fn(),
+        del: jest.fn(),
+      } as never,
+      {
+        getBusinessAssetUrls: jest.fn().mockResolvedValue([]),
+        deleteUnreferencedFromValues: jest.fn(),
+      } as never,
+      {} as never,
+    );
+
+    await service.deleteBusiness('business-1');
+
+    const statements = clientQuery.mock.calls.map(([sql]) => sql);
+    expect(statements.some((sql) => sql.includes('DELETE FROM users'))).toBe(
+      false,
+    );
+    expect(
+      statements.some((sql) =>
+        sql.includes('DELETE FROM business_signup_invitations'),
+      ),
+    ).toBe(false);
   });
 
   function buildService(query: jest.Mock) {

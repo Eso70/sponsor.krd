@@ -905,7 +905,7 @@ export class BusinessAdministrationService {
     return result;
   }
 
-  async deleteBusiness(id: string, adminId: string) {
+  async deleteBusiness(id: string) {
     const businessRes = await this.databaseService.query<{
       logo: string | null;
       favicon: string | null;
@@ -940,22 +940,48 @@ export class BusinessAdministrationService {
       );
       if (!locked.rows.length)
         throw new NotFoundException('Business not found');
-      await client.query(
-        `WITH closed AS (
-           UPDATE business_signup_applications
-           SET status = 'deleted', business_id = NULL,
-               business_name = NULL, phone = NULL,
-               requested_subdomain = NULL, logo = NULL, favicon = NULL,
-               default_avatar = NULL, selected_subscription_plan_id = NULL
-           WHERE business_id = $1
-           RETURNING id
-         )
-         INSERT INTO business_signup_application_events
-           (application_id, actor_type, actor_id, event_type, metadata)
-         SELECT id, 'platform-admin', $2, 'business_deleted', jsonb_build_object('businessId', $1::text)
-         FROM closed`,
-        [id, adminId],
+      // Members and applicants who belong to no other business are removed
+      // with it; otherwise their account, Google login and signup history
+      // would survive and block a later restore or re-signup.
+      const exclusiveUsers = await client.query<{ user_id: string }>(
+        `SELECT person.user_id::text
+         FROM (
+           SELECT user_id FROM business_memberships WHERE business_id = $1
+           UNION
+           SELECT user_id FROM business_signup_applications WHERE business_id = $1
+         ) person
+         WHERE NOT EXISTS (
+           SELECT 1 FROM business_memberships other
+           WHERE other.user_id = person.user_id AND other.business_id <> $1
+         )`,
+        [id],
       );
+      const userIds = exclusiveUsers.rows.map((row) => row.user_id);
+      // Review events cascade with their application.
+      const applications = await client.query<{ invitation_id: string | null }>(
+        `DELETE FROM business_signup_applications
+         WHERE business_id = $1 OR user_id = ANY($2::uuid[])
+         RETURNING invitation_id::text`,
+        [id, userIds],
+      );
+      const invitationIds = [
+        ...new Set(
+          applications.rows
+            .map((row) => row.invitation_id)
+            .filter((value): value is string => !!value),
+        ),
+      ];
+      if (invitationIds.length) {
+        await client.query(
+          `DELETE FROM business_signup_invitations invitation
+           WHERE invitation.id = ANY($1::uuid[])
+             AND NOT EXISTS (
+               SELECT 1 FROM business_signup_applications application
+               WHERE application.invitation_id = invitation.id
+             )`,
+          [invitationIds],
+        );
+      }
       // Remove conversations first: SET NULL on message senders conflicts with
       // the sender check if the business deletion runs those FK actions first.
       await client.query(
@@ -972,6 +998,12 @@ export class BusinessAdministrationService {
       );
       if (result.rowCount === 0)
         throw new NotFoundException('Business not found');
+      // Google identities and business sessions cascade with the user.
+      if (userIds.length) {
+        await client.query(`DELETE FROM users WHERE id = ANY($1::uuid[])`, [
+          userIds,
+        ]);
+      }
     });
 
     // Failed database deletions must not sign out an otherwise intact business.

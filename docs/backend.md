@@ -34,8 +34,14 @@ future ticks on shutdown, and drains its active run before the database closes.
 
 Business deletion locks the tenant row and removes its conversations and their
 notifications within the deletion transaction. This avoids message-sender foreign
-key actions violating sender checks. A failed deletion restores the dependent
-data and leaves sessions and files intact; other tenants are unaffected.
+key actions violating sender checks. The same transaction deletes the tenant's
+signup applications (with their review events), the invitations they used, and
+every member or applicant account that belongs to no other business, including
+its Google identity and sessions. Members of another business keep their account
+and that membership. Owners can sign up again or be restored from a backup
+afterwards. Immutable `billing_policy_audit_events` rows are retained by design.
+A failed deletion restores all of this data and leaves sessions and files
+intact; other tenants are unaffected.
 
 Linktree question appearance is stored in `template_config.whatsapp_modal.backgroundColor`
 through the existing owner-scoped page writes. The shared normalizer accepts

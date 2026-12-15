@@ -1,5 +1,4 @@
 import { Test } from '@nestjs/testing';
-import { AppModule } from './app.module';
 
 /**
  * The whole dependency graph must resolve.
@@ -22,7 +21,20 @@ import { AppModule } from './app.module';
  * lazily.
  */
 describe('AppModule dependency graph', () => {
+  // Importing AppModule runs ConfigModule.forRoot, which copies the root .env
+  // into process.env. Jest reuses each worker for later spec files, so the
+  // module is imported only after a snapshot and the environment is restored.
+  const originalEnv = { ...process.env };
+  afterAll(() => {
+    for (const key of Object.keys(process.env)) {
+      if (!(key in originalEnv)) delete process.env[key];
+    }
+    Object.assign(process.env, originalEnv);
+  });
+
   it('resolves every provider in every module', async () => {
+    const { AppModule } =
+      jest.requireActual<typeof import('./app.module')>('./app.module');
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule],
     }).compile();
