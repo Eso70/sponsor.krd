@@ -18,7 +18,6 @@ import {
   CreditCard,
   UserCog,
   Link2,
-  Megaphone,
 } from "lucide-react";
 import { ConfirmDeleteModal } from "@/components/shared/ConfirmDeleteModal";
 import { CreateBusinessModal } from "@/features/platform-admin/components/CreateBusinessModal";
@@ -28,14 +27,6 @@ import { DashboardSidebarAction } from "@/components/shared/DashboardSidebarActi
 import { PlatformSettingsPage } from "@/features/platform-admin/components/PlatformSettingsPage";
 import { BillingPage } from "@/features/platform-admin/components/BillingPage";
 import dynamic from "next/dynamic";
-
-const PlatformCampaignsPage = dynamic(
-  () =>
-    import("@/features/campaigns/components/PlatformCampaignsPage").then(
-      (mod) => ({ default: mod.PlatformCampaignsPage }),
-    ),
-  { ssr: false },
-);
 import { toast } from "sonner";
 import { startBusinessImpersonation } from "@/features/platform-admin/api/businesses";
 import { useBusinesses } from "@/features/platform-admin/hooks/useBusinesses";
@@ -313,14 +304,6 @@ export function PlatformAdminDashboard() {
         onClick: () => router.push(`${consoleBasePath}/linktrees`),
       },
       {
-        id: "campaigns",
-        label: copy.campaigns,
-        icon: <Megaphone className="h-4 w-4" />,
-        active: activePage === "campaigns",
-        hidden: permissionsLoaded && !canPage("campaigns"),
-        onClick: () => router.push(`${consoleBasePath}/campaigns`),
-      },
-      {
         id: "templates",
         label: copy.templates,
         icon: <LayoutTemplate className="h-4 w-4" />,
@@ -376,7 +359,6 @@ export function PlatformAdminDashboard() {
     forms: formsCopy(locale).title,
     linktrees: copy.linktrees,
     templates: copy.templates,
-    campaigns: copy.campaigns,
     "access-control": copy.accessControl,
     billing: copy.billing,
     "communication-center": copy.communications,
@@ -691,8 +673,6 @@ export function PlatformAdminDashboard() {
               <PlatformFormsPage theme={theme} mounted={mounted} onToggleTheme={toggleTheme} />
             ) : activePage === "templates" ? (
               <PlatformTemplatesPage />
-            ) : activePage === "campaigns" ? (
-              <PlatformCampaignsPage />
             ) : activePage === "billing" ? (
               <BillingPage />
             ) : activePage === "access-control" ? (

@@ -5,7 +5,6 @@ import { platformEditCopy } from "./edit-copy";
 import { platformLinktreesCopy } from "./linktrees-copy";
 import { platformLoadingCopy } from "./loading-copy";
 import { platformSessionCopy } from "./session-copy";
-import { campaignCopy } from "@/features/campaigns/campaign-copy";
 import { accessCopy } from "@/features/platform-admin/components/access-control/access-copy";
 import { parsePlatformLocale } from "./locale";
 
@@ -22,7 +21,7 @@ describe("platform administrator language catalogues", () => {
 
   it.each([
     platformCopy, platformAnalyticsCopy, platformEditCopy, platformLinktreesCopy,
-    platformLoadingCopy, platformSessionCopy, campaignCopy, accessCopy,
+    platformLoadingCopy, platformSessionCopy, accessCopy,
   ])("has the same English, Arabic, and Kurdish keys", (catalogue) => {
     expect(keys(catalogue.en)).toEqual(keys(catalogue.ar));
     expect(keys(catalogue.en)).toEqual(expect.arrayContaining(keys(catalogue.ckb)));

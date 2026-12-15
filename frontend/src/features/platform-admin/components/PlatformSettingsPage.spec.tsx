@@ -114,16 +114,6 @@ describe("PlatformSettingsPage General tab", () => {
     expect(screen.getByText("لا توجد مجموعات تيك توك")).toBeInTheDocument();
   });
 
-  it("explains the unavailable TikTok Ads integration without collecting credentials", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => jsonResponse({ success: true, data: savedSettings })));
-    renderSettings("ar");
-    await screen.findByDisplayValue("Saved SponsorKrd");
-    fireEvent.click(screen.getByRole("tab", { name: "حساب إعلانات تيك توك" }));
-    expect(await screen.findByText("ربط إعلانات تيك توك غير متاح")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "الربط بتيك توك" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("textbox", { name: /Access Token/ })).not.toBeInTheDocument();
-  });
-
   it("localizes retention and media controls and cleanup confirmations", async () => {
     const retention = {
       policy: { communication_history_days: 365, automatic_cleanup: true, cleanup_hour_utc: 2, batch_size: 1000, updated_at: new Date().toISOString() },
@@ -345,15 +335,6 @@ describe("PlatformSettingsPage General tab", () => {
         expect.objectContaining({ credentials: "include" }),
       ),
     );
-  });
-
-  it("shows the unavailable TikTok Ads account integration for platform administrators", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => jsonResponse({ data: savedSettings })));
-    renderSettings();
-    await screen.findByDisplayValue("Saved SponsorKrd");
-    fireEvent.click(screen.getByRole("tab", { name: "هەژماری ڕیکلامی تیکتۆک" }));
-    expect(await screen.findByText("پەیوەستکردنی TikTok Ads بەردەست نییە")).toBeInTheDocument();
-    expect(screen.queryByRole("textbox", { name: /Access Token/ })).not.toBeInTheDocument();
   });
 
 });

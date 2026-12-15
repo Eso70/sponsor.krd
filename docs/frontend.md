@@ -366,49 +366,10 @@ the page slug. Format errors and unavailable slugs appear inline. Availability
 checks use the surface's scoped endpoint and exclude the current page during
 editing; changing the slug updates its public URL on save.
 
-The Campaigns navigation entry uses the same management composition as the
-Platform business directory: a shared six-card performance summary, page
-header actions, search and status filters, a two-column grid, the shared
-management table with mobile cards, and create/details/delete dialogs. Business
-Management and Campaigns both render card collections through the shared
-`ManagementGrid`, while their domain-specific card bodies remain separate.
-Campaign
-cards and rows include a
-mock video creative preview plus objective, destination, audience, budget,
-spend, impressions, clicks, CTR, conversions, and derived cost per conversion.
-All campaign mutations remain
-browser-local mock state until the backend campaign domain is implemented. The
-campaign-specific UI places its shared grid or table directly in the main
-management surface without another surrounding card. Each campaign uses simple
-dividers instead of nested metric cards, restrained creative colors, and quiet
-interaction states while retaining the shared Platform dashboard
-header, statistics, table, modal, and navigation patterns. The cards derive
-their totals from that current mock collection. The campaign analytics detail
-modal keeps the shared management-modal shell but
-uses a campaign-specific, flat layout: the creative and campaign identity lead,
-six outcome and cost metrics are separated by dividers, conversion rate is
-derived from clicks and conversions, and configuration remains a compact
-description list. It does not introduce nested metric cards.
-Campaign creation reuses the Linktree editor's `ManagementModal`, numbered
-`ModalWizardProgress`, wizard actions, `EditorField`, and modal input styles.
-Its frontend-only three-step flow uses one unified name for the campaign, ad
-group, and ad, then covers the Reach, Video Views, Website Lead, and Sales
-objectives; optimization and maximize-delivery bidding; budget and schedule;
-audience and placement; destination, video code, ad text, and call to action;
-and optional interactive add-ons with create-new and choose-existing modes.
-The optimization goal uses the shared `CustomSelect`. Website Lead and Sales
-also show a website-only data-connection panel whose connection and event fields
-reuse `CustomSelect`; that panel is absent for Reach and Video Views.
-TikTok Ads account
-configuration remains available in Platform
-Settings. Business dashboards expose neither
-feature; `/business/campaigns` and the former `/business/campains` alias are
-removed. Business TikTok Pixel, Events API, and delivery settings remain in
-place. The shared TikTok Pixel editor disables group deletion when only one
-group remains. Every active group is used for automatic public Linktree
-tracking; none is designated primary. The Ads OAuth callback
-requires a verified platform-admin session and
-returns to the configured platform console's Settings > TikTok Ads tab.
+Business TikTok Pixel, Events API, and delivery settings are the only TikTok
+configuration surfaces. The shared TikTok Pixel editor disables group deletion
+when only one group remains. Every active group is used for automatic public
+Linktree tracking; none is designated primary.
 
 ## Public marketing tracking
 
@@ -929,12 +890,7 @@ Arabic copy shared with Business lives in `features/link-editor/shared-arabic-co
 the shared English dashboard catalogue lives in `features/shared/i18n/english-messages.ts`.
 Surface-specific copy remains in each adapter. The Platform Templates page passes
 Arabic copy or the shared English catalogue to the templates, including its
-search dialog and sample phone preview. The Platform Campaigns catalogue and
-its grid/table, creation wizard, details, performance metrics, and action
-confirmations use the administrator language. The campaign editor's English-source
-fields, choices, and helper text also have Kurdish equivalents instead of falling
-back to English. Campaign names and other saved
-campaign content remain unmodified. The Access Control page and its permission table,
+search dialog and sample phone preview. The Access Control page and its permission table,
 descriptions, profile actions, editor/view/delete dialogs, and policy simulator
 also respond to the platform language. Known permission categories and displayed
 descriptions use the selected language; internal permission keys, action codes,
@@ -1000,8 +956,7 @@ spacing and column breakpoints in both states: two columns below desktop, with
 an explicit one-column option for a single statistic. Long text truncates with
 shared keyboard/hover tooltips; caption context stays beside the label.
 Initial fetches show skeletons; existing values remain visible on background
-refresh. Campaign collections also wait for their local persisted data before
-showing totals. Settings use an unavailable value for data not yet requested,
+refresh. Settings use an unavailable value for data not yet requested,
 rather than presenting false zero counts or inactive states.
 Linktree initial data, lazy page bundles, grids, tables, edit
 forms, and analytics content use the matching shared skeleton composition.
@@ -1142,7 +1097,7 @@ data or expose the unfinished comparison, usage or management controls. Platform
 plan administration and existing subscription/access enforcement remain active.
 
 Routes (mounted beneath the private console path): `/`, `/businesses`,
-`/linktrees`, `/templates`, `/campaigns`, `/access-control`, `/billing`,
+`/linktrees`, `/templates`, `/access-control`, `/billing`,
 `/communication-center`, `/settings`.
 
 ## Routing and tenancy
@@ -1484,21 +1439,6 @@ image tiles precede answer text, delete stays beside each row, and one Add optio
 button appends to the list. Images stay aligned with text through deletion/addition;
 renaming/deleting answers updates dependent conditions. Preview images also precede
 answer labels and retain a separate full-image viewer.
-
-## Campaign sample cleanup
-
-The frontend campaign workspace starts empty rather than populating fabricated
-campaigns and statistics. Previously cached built-in campaign IDs are excluded;
-user-created local campaigns are retained. Connection and existing add-on IDs
-are entered explicitly, without fictional account choices. This workspace remains
-frontend-only; cleanup does not add a TikTok campaign synchronization backend.
-Template preview data and automated test fixtures remain isolated from saved data.
-
-Account connection is explicitly unavailable until an authenticated backend
-integration exists. The Ads settings tab collects no credentials, ignores
-callback success parameters, and removes the retired browser account cache.
-The former Next.js verification/callback handlers return 410 without provider
-calls or credential echoes. Local campaign drafts remain available.
 
 Platform Login & Sessions uses `SessionManagementPanel`, shared with business
 session management contexts. It owns loading, refresh, device presentation,
@@ -2013,12 +1953,12 @@ the Platform business-directory skeleton.
 
 PageManagementSection is the common management heading, toolbar and content shell
 for Business/Platform Pages, Forms, Templates, Settings, TikTok, businesses,
-Campaigns, Access Control, Billing and Communications. Resource-specific controls
+Access Control, Billing and Communications. Resource-specific controls
 stay explicit; shared controls use ManagementSearchTrigger, ManagementViewToggle,
 PageManagementActions and SettingsActionButton. Inline management refresh controls
 are removed in favor of the global header coordinator. Platform Form toolbars use
 the same explicit platform accent as Platform Linktrees. Management collections
-use PAGE_MANAGEMENT_PAGE_SIZE (15), including default grids/tables, campaigns,
+use PAGE_MANAGEMENT_PAGE_SIZE (15), including default grids/tables,
 Business directory requests, access control and billing; response-table page-size
 choices remain explicit to their analytics use case.
 
@@ -2026,15 +1966,14 @@ Linktree/Form grids share PageListDescription and PageListActions, including
 content direction, footer spacing, action radii and three actions per table row.
 Linktree table/mobile actions include the same Open action as its grid. Empty
 optional descriptions stay omitted; Linktree load errors use RequestErrorNotice
-with translated copy, matching Forms. Remaining campaign/subscription browser date
+with translated copy, matching Forms. Remaining subscription browser date
 fields use DateTimeInput without changing their stored date formats.
 
 Both dashboard route boundaries share DashboardPageLoading and DashboardLoadingShell.
 They resolve the actual route, retain verified owner branding before hydration,
 and select a real matching skeleton. When no exact skeleton exists they use shared
 LoadingState instead of unrelated cards. Business-directory loading mirrors its
-updated shell, toolbar and six metric colors. The campaign global refresh reloads
-its existing stored draft collection; it does not imply connected live reporting.
+updated shell, toolbar and six metric colors.
 
 
 Form and Linktree selection toolbars share PageSelectionActions for two separate

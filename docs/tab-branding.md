@@ -16,7 +16,7 @@ No title template is applied to public content headings.
 | Business landing | `/` on selected business host | Home + business | Noindex, follow links |
 | Business workspace | `/business`, `/business/pages`, `/business/forms`, `/business/templates`, `/business/tiktok-config`, `/business/settings`, `/business/profile` | Localized section + business; sign-in label before session exists | Noindex |
 | Business entry | `/business/workspace-entry`, `/business/auth/consume`, `/business/getting-started` | Owner + entry/sign-in label; getting-started redirects to workspace | Noindex |
-| Platform console | configured private console base and `businesses`, `linktrees`, `forms`, `templates`, `campaigns`, `access-control`, `communication-center`, `settings`, `billing` | Localized section + configured platform brand | Noindex |
+| Platform console | configured private console base and `businesses`, `linktrees`, `forms`, `templates`, `access-control`, `communication-center`, `settings`, `billing` | Localized section + configured platform brand | Noindex |
 | Platform login | configured private console `/login` | Sign in + platform | Noindex |
 | Public Linktree | `/linktree/[uid]` and selected root slug rewrites | Authored SEO title or visible headline, bounded to 70 Unicode characters | Existing content/plan/status policy |
 | Public Form | `/form/[slug]` | Public headline; never internal management name | Existing content/status policy |

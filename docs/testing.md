@@ -19,8 +19,7 @@ temporary versus permanent analytics failures, Redis write failures before
 email delivery, credential-free Redis diagnostics, successful analytics-share
 unlocks and bounded incorrect guesses. Shared origin rules have package tests
 plus frontend/backend adapter coverage. Session UI tests cover owner and
-administrator scopes and confirmation behavior; Ads tests reject forged
-callbacks and ensure retired routes never contact TikTok.
+administrator scopes and confirmation behavior.
 
 `test/platform-session-security.e2e-spec.ts` creates only its own
 `sponsor_krd_sessions_test_<pid>` database. It proves session-hash migration

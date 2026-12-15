@@ -3,7 +3,6 @@ export const PLATFORM_ADMIN_PAGES = [
   "linktrees",
   "forms",
   "templates",
-  "campaigns",
   "access-control",
   "communication-center",
   "settings",

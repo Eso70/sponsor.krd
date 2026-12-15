@@ -17,8 +17,6 @@ with a production database or an advertiser's external TikTok account.
 | TikTok settings / delivery | Saved Pixel groups and owner-scoped health/errors | A token only counts with a configured Pixel ID. Missing/malformed health is unavailable. Errors endpoint failures cannot become an empty error log or a healthy status. |
 | Billing / access control | Guarded server overview endpoints | Failed/missing summaries show unavailable values. Late responses cannot overwrite a newer filter/search request. Global header refresh reloads the mounted page. |
 | Communications | Server overview and conversation/announcement projections | Failed initial loads or polling cannot report real zero activity; keep existing rows with an explicit unavailable notice. |
-| Campaign catalogue | Browser-local saved drafts | Draft count and configured budgets are local data. There is no live reporting feed. Performance values in cards, grid, table and detail view are unavailable, not local sample numbers labelled live. New video metadata is unknown until actually obtained. |
-| TikTok ad account cards | Returned account fields | Missing balance, spend cap or Pixel identity is unavailable. An actual zero remains zero. Amounts use the account currency. |
 
 ## Correctness boundaries
 
@@ -39,5 +37,5 @@ Delivery totals remain per destination.
 No production records, analytics, schemas or access policies are rewritten by
 this audit. Backend owner predicates, bot exclusion and session completion
 queries remain intact. Regression coverage checks stale-response ordering,
-failed requests, genuine zero, missing totals, session counts and local campaign
-reporting boundaries, alongside the existing management/report suites.
+failed requests, genuine zero, missing totals, session counts and reporting
+boundaries, alongside the existing management/report suites.

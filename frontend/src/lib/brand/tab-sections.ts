@@ -3,7 +3,6 @@ import { businessTabTitle } from "@/lib/utils/tab-title";
 
 const sections = {
   businesses: ["Businesses", "بزنسەکان", "الأنشطة التجارية"],
-  campaigns: ["Campaigns", "کەمپەینەکان", "الحملات"],
   "access-control": ["Access control", "کۆنترۆڵی دەستگەیشتن", "التحكم بالوصول"],
   "communication-center": ["Communications", "پەیوەندییەکان", "الاتصالات"],
   billing: ["Plans & billing", "پلان و پسووڵەکان", "الخطط والفوترة"],

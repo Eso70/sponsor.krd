@@ -52,14 +52,14 @@ export const ARABIC_TEXT: Record<string, string> = {
   "چوونەژوورەوە و دانیشتنەکان": "تسجيل الدخول والجلسات",
   "داتا و ماوەی هەڵگرتن": "البيانات والاحتفاظ",
   "میدیا و بارکردن": "الوسائط والرفع",
-  "هەژماری ڕیکلامی تیکتۆک": "حساب إعلانات تيك توك",
+  
   "ڕێکخستنە گشتییەکان": "الإعدادات العامة",
   "ناوی سیستەم، ڕەنگ و لۆگۆی پلاتفۆرم دیاری بکە.": "حدّد اسم النظام ولون المنصة وشعارها.",
   "پاسوۆرد، دانیشتنە چالاکەکان و مێژووی چوونەژوورەوە بەڕێوەببە.": "أدِر كلمة المرور والجلسات النشطة وسجل تسجيل الدخول.",
   "ماوەی هەڵگرتنی تۆمارە کارگێڕییەکان دیاری بکە و پاککردنەوەی پارێزراو بەڕێوەببە.": "حدّد مدة الاحتفاظ بالسجلات الإدارية وأدِر التنظيف الآمن.",
   "قەبارە، جۆر، کوالێتی و پاککردنەوەی وێنە بارکراوەکان بەڕێوەببە.": "أدِر حجم الملفات وصيغها وجودتها وتنظيف الصور المرفوعة.",
   "Pixel و Events API بۆ پەڕە گشتییەکانی خاوەندارێتی Sponsor.krd بەڕێوەببە.": "أدِر Pixel وEvents API لصفحات Sponsor.krd العامة المملوكة للمنصة.",
-  "بەستنەوە و بەڕێوەبردنی هەژماری ڕیکلامی پلاتفۆرم لە تیکتۆک.": "اربط حساب إعلانات المنصة على تيك توك وأدِره.",
+  
   "پاککردنەوەی خۆکار": "التنظيف التلقائي",
   "چالاک": "مفعّل", "ناچالاک": "غير مفعّل", "فایلی میدیا": "ملفات الوسائط",
   "Loading saved settings…": "جارٍ تحميل الإعدادات المحفوظة…",
@@ -136,62 +136,62 @@ export const ARABIC_TEXT: Record<string, string> = {
   "Unable to sign out session": "تعذّر تسجيل خروج الجلسة",
   "Unable to sign out sessions": "تعذّر تسجيل خروج الجلسات",
   "ڕێکخستنەکانی تیکتۆک": "إعدادات تيك توك",
-  "هەڵە لە بەستنەوەی TikTok Ads": "خطأ في ربط إعلانات تيك توك",
-  "هەژماری ڕیکلامی پلاتفۆرم": "حساب إعلانات المنصة",
-  "هەژماری TikTok Ads بە سەرکەوتوویی بەسترایەوە!": "تم ربط حساب إعلانات تيك توك بنجاح!",
-  "Advertiser ID کۆپیکرا": "تم نسخ معرّف المعلن",
-  "Access Token یان Advertiser ID بەردەست نییە بۆ نوێکردنەوە لە تیکتۆک": "رمز الوصول أو معرّف المعلن غير متاح للتحديث من تيك توك",
-  "دۆخ و بالانسی هەژمار بە سەرکەوتوویی لە تیکتۆک نوێکرایەوە": "تم تحديث حالة الحساب ورصيده من تيك توك",
-  "نوێکردنەوە لە تیکتۆک سەرکەوتوو نەبوو": "تعذّر التحديث من تيك توك",
-  "وەڵام لە تیکتۆک وەرنەگیرا": "لم يصل رد من تيك توك",
-  "نوێکردنەوەی هەژمار لە تیکتۆک سەرکەوتوو نەبوو": "تعذّر تحديث الحساب من تيك توك",
-  "هەژماری TikTok Ads پچڕێنرا": "تم فصل حساب إعلانات تيك توك",
-  "بەستنەوە و بەڕێوەبردنی هەژماری ڕیکلامی تیکتۆک بۆ بەڕێوەبردنی کەمپەینەکانی پلاتفۆرم.": "اربط حساب إعلانات تيك توك وأدِره لإدارة حملات المنصة.",
-  "نوێکردنەوەی دۆخی هەژمار": "تحديث حالة الحساب", "نوێکردنەوە": "تحديث",
-  "زانیارییەکانی هەژماری بەستراوە": "بيانات الحساب المرتبط",
-  "بەستنەوەی هەژمار": "ربط الحساب", "١ لە ١ هەژمار": "حساب واحد من واحد",
-  "تەنها ١ هەژماری ڕیکلام بەستراوەتەوە (سنووری دیاریکراو: تەنها ١ هەژمار).": "يرتبط حساب إعلانات واحد فقط (الحد المسموح: حساب واحد).",
-  "تەنها ١ هەژماری ڕیکلامی تیکتۆک دەتوانرێت بۆ پلاتفۆرم ببەسترێتەوە.": "يمكن ربط حساب إعلانات تيك توك واحد فقط بالمنصة.",
-  "گۆڕینی هەژمار": "تغيير الحساب", "پچڕاندنی پەیوەندی ئەم هەژمارە": "فصل هذا الحساب",
-  "پچڕاندن": "فصل", "بەستنەوەی ١ هەژماری ڕیکلام لە ڕێگەی مۆدال": "ربط حساب إعلانات واحد",
-  "بەستنەوە بە TikTok Ads": "الربط بإعلانات تيك توك", "چالاکە": "نشط",
-  "کۆپیکرا!": "تم النسخ!", "کۆپیکردنی ID": "نسخ المعرّف", "بالانس:": "الرصيد:",
-  "هیچ هەژمارێکی ڕیکلامی تیکتۆک نەبەستراوەتەوە": "لا يوجد حساب إعلانات تيك توك مرتبط",
-  "هەژماری ڕیکلامەکەت ببەستەرەوە بۆ بەڕێوەبردنی ڕیکلام و کەمپەینەکان. تەنها ١ هەژمار پشتیوانی دەکرێت.": "اربط حساب إعلاناتك لإدارة الإعلانات والحملات. يُسمح بحساب واحد فقط.",
-  "بەستنەوە بە تیکتۆک": "الربط بتيك توك",
-  "هەژماری ڕیکلام بە سەرکەوتوویی بەسترایەوە": "تم ربط حساب الإعلانات بنجاح",
-  "پچڕاندنی هەژماری ڕیکلامی تیکتۆک": "فصل حساب إعلانات تيك توك",
-  "ئایا دڵنیایت لە پچڕاندنی پەیوەندیی ئەم هەژمارە لە پلاتفۆرم؟ پچڕاندنی ئەم هەژمارە پەیوەندی نێوان پلاتفۆرم و TikTok Marketing API دەپچڕێنێت.": "هل تريد فصل هذا الحساب عن المنصة؟ سيؤدي ذلك إلى قطع الاتصال بين المنصة وواجهة TikTok Marketing API.",
-  "تکایە Advertiser ID و Access Token بنووسە": "أدخل معرّف المعلن ورمز الوصول",
-  "هەژماری": "الحساب",
-  "بە سەرکەوتوویی بەسترایەوە!": "تم ربطه بنجاح!",
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  "نوێکردنەوە": "تحديث",
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   "پەیوەندی سەرکەوتوو نەبوو": "تعذّر الاتصال",
-  "تکایە دڵنیابە لە دروستی زانیارییەکان": "تحقق من صحة البيانات",
-  "هەڵە لە پەیوەندی بە تیکتۆک": "خطأ في الاتصال بتيك توك",
-  "تکایە دووبارە هەوڵبدەرەوە": "حاول مرة أخرى",
-  "تکایە TikTok App ID بنووسە": "أدخل معرّف تطبيق تيك توك",
-  "بەستنەوەی هەژماری تیکتۆک (TikTok Ads)": "ربط حساب تيك توك (الإعلانات)",
-  "شێوازی بەستنەوەی هەژمارەکەت هەڵبژێرە بۆ بەڕێوەبردنی کەمپەین و بینینی ئامارەکان.": "اختر طريقة ربط الحساب لإدارة الحملات وعرض الإحصاءات.",
-  "پشکنین و بەستنەوە...": "جارٍ التحقق والربط...",
-  "تێست و بەستنەوەی هەژمار": "اختبار الحساب وربطه",
-  "دەبەسترێتەوە...": "جارٍ الربط...",
-  "بەستنەوە لە تیکتۆک": "الربط عبر تيك توك",
-  "تۆکن و ناسنامەی ڕاستەوخۆ": "رمز ومعرّف مباشر",
-  "ڕێگەی فەرمی (OAuth 2.0)": "الطريقة الرسمية (OAuth 2.0)",
-  "شێوازی خێرا و ڕاستەوخۆ بە Access Token": "طريقة سريعة ومباشرة باستخدام رمز الوصول",
-  "دەتوانیت Access Token لە بەشی TikTok Developer Portal یان App Details کۆپی بکەیت و ڕاستەوخۆ پەیوەست ببی بە Marketing API v2.0.": "يمكنك نسخ رمز الوصول من TikTok Developer Portal أو تفاصيل التطبيق والاتصال مباشرة بـMarketing API v2.0.",
-  "Advertiser ID (ناسنامەی هەژماری ڕیکلام)": "معرّف المعلن (حساب الإعلانات)",
-  "ژمارەی هەژمارەکەت لە تیکتۆک": "رقم حسابك في تيك توك",
-  "نموونە: 7123456789012345678": "مثال: 7123456789012345678",
-  "تۆکنی هەمیشەیی تیکتۆک بۆ ئەپەکەت": "رمز الوصول طويل الأمد لتطبيقك",
-  "Access Token لێرە بنووسە...": "أدخل رمز الوصول هنا...",
-  "Business Center ID (ئارەزوومەندانە)": "معرّف مركز الأعمال (اختياري)",
-  "ناسنامەی Business Center ئەگەر هەبێت": "معرّف مركز الأعمال إن وجد",
-  "نموونە: 7123456789012345679": "مثال: 7123456789012345679",
-  "ئەگەر هەژمارەکەت سەر بە Business Center بێت، دەتوانیت لێرە بینوسیت": "إذا كان حسابك تابعًا لمركز أعمال، أدخل معرّفه هنا",
-  "Advertiser redirect URL (بۆ دانان لە TikTok Developer Portal):": "عنوان إعادة التوجيه للمعلن (لإضافته في TikTok Developer Portal):",
-  "TikTok App ID لێرە بنووسە...": "أدخل معرّف تطبيق تيك توك هنا...",
-  "TikTok App Secret لێرە بنووسە...": "أدخل سر تطبيق تيك توك هنا...",
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   "بارکردنی ئاگادارییەکان سەرکەوتوو نەبوو": "تعذّر تحميل الإشعارات",
   "هۆکاری ڕەتکردنەوە": "سبب الرفض",
   "داواکاری پەسەندکرا": "تمت الموافقة على الطلب",
@@ -221,9 +221,9 @@ const ENGLISH_TEXT: Record<string, string> = {
   "Advertiser ID:": "Advertiser ID:",
   "Business Center ID:": "Business Center ID:",
   "Direct API Token": "Direct API Token",
-  "کۆپیکردنی بەستەری ڕەوانەکردن": "Copy redirect URL", "بەستەری ڕەوانەکردن کۆپی کرا": "Redirect URL copied", "کۆپیکردنی بەستەری ڕەوانەکردن سەرکەوتوو نەبوو": "Could not copy redirect URL", "گشتی": "General", "چوونەژوورەوە و دانیشتنەکان": "Login and sessions", "داتا و ماوەی هەڵگرتن": "Data and retention", "میدیا و بارکردن": "Media and uploads", "هەژماری ڕیکلامی تیکتۆک": "TikTok ad account", "ڕێکخستنە گشتییەکان": "General settings", "ناوی سیستەم، ڕەنگ و لۆگۆی پلاتفۆرم دیاری بکە.": "Set the system name, platform color, and logo.", "پاسوۆرد، دانیشتنە چالاکەکان و مێژووی چوونەژوورەوە بەڕێوەببە.": "Manage passwords, active sessions, and login history.", "ماوەی هەڵگرتنی تۆمارە کارگێڕییەکان دیاری بکە و پاککردنەوەی پارێزراو بەڕێوەببە.": "Set administrative record retention periods and manage secure cleanup.", "قەبارە، جۆر، کوالێتی و پاککردنەوەی وێنە بارکراوەکان بەڕێوەببە.": "Manage uploaded image size, format, quality, and cleanup.", "Pixel و Events API بۆ پەڕە گشتییەکانی خاوەندارێتی Sponsor.krd بەڕێوەببە.": "Manage Pixel and Events API for Sponsor.krd-owned public pages.", "بەستنەوە و بەڕێوەبردنی هەژماری ڕیکلامی پلاتفۆرم لە تیکتۆک.": "Connect and manage the platform's TikTok ad account.", "پاککردنەوەی خۆکار": "Automatic cleanup", "چالاک": "Enabled", "ناچالاک": "Disabled", "فایلی میدیا": "Media files", "ئەڤاتار": "Avatar", "فایڤ": "Favicon", "لۆگۆ": "Logo", "ڕەنگی سەرەکی": "Primary color", "ناوی سیستەم": "System name", "بۆ نموونە: Sponsor.krd": "For example: Sponsor.krd", "ناوی بەکارهێنەر": "Username", "ئیمەیڵ": "Email", "ئیمەیڵی بەڕێوەبەر": "Administrator email", "لە ڕێکخستنی سێرڤەرەوە دیاری کراوە و ناگۆڕدرێت.": "Set in server configuration and cannot be changed.", "ژمارەی مۆبایل": "Mobile number", "دۆمەین": "Domain", "پاشەکەوت دەکرێت…": "Saving…", "پاشەکەوتکردن": "Save", "پاشگەزبوونەوە": "Cancel", "چوونەژوورەوە بە Google": "Login with Google", "تەنها ئیمەیڵی Googleـی ڕێگەپێدراو دەتوانێت بچێتە ژوورەوە.": "Only an authorized Google email can log in.", "Google OAuth چالاکە": "Google OAuth enabled", "دانیشتنە چالاکەکان": "Active sessions", "ئامێرەکانی چوونەژوورەوە ببینە و بەڕێوەیانببە.": "View and manage signed-in devices.",
+  "گشتی": "General", "چوونەژوورەوە و دانیشتنەکان": "Login and sessions", "داتا و ماوەی هەڵگرتن": "Data and retention", "میدیا و بارکردن": "Media and uploads", "ڕێکخستنە گشتییەکان": "General settings", "ناوی سیستەم، ڕەنگ و لۆگۆی پلاتفۆرم دیاری بکە.": "Set the system name, platform color, and logo.", "پاسوۆرد، دانیشتنە چالاکەکان و مێژووی چوونەژوورەوە بەڕێوەببە.": "Manage passwords, active sessions, and login history.", "ماوەی هەڵگرتنی تۆمارە کارگێڕییەکان دیاری بکە و پاککردنەوەی پارێزراو بەڕێوەببە.": "Set administrative record retention periods and manage secure cleanup.", "قەبارە، جۆر، کوالێتی و پاککردنەوەی وێنە بارکراوەکان بەڕێوەببە.": "Manage uploaded image size, format, quality, and cleanup.", "Pixel و Events API بۆ پەڕە گشتییەکانی خاوەندارێتی Sponsor.krd بەڕێوەببە.": "Manage Pixel and Events API for Sponsor.krd-owned public pages.", "پاککردنەوەی خۆکار": "Automatic cleanup", "چالاک": "Enabled", "ناچالاک": "Disabled", "فایلی میدیا": "Media files", "ئەڤاتار": "Avatar", "فایڤ": "Favicon", "لۆگۆ": "Logo", "ڕەنگی سەرەکی": "Primary color", "ناوی سیستەم": "System name", "بۆ نموونە: Sponsor.krd": "For example: Sponsor.krd", "ناوی بەکارهێنەر": "Username", "ئیمەیڵ": "Email", "ئیمەیڵی بەڕێوەبەر": "Administrator email", "لە ڕێکخستنی سێرڤەرەوە دیاری کراوە و ناگۆڕدرێت.": "Set in server configuration and cannot be changed.", "ژمارەی مۆبایل": "Mobile number", "دۆمەین": "Domain", "پاشەکەوت دەکرێت…": "Saving…", "پاشەکەوتکردن": "Save", "پاشگەزبوونەوە": "Cancel", "چوونەژوورەوە بە Google": "Login with Google", "تەنها ئیمەیڵی Googleـی ڕێگەپێدراو دەتوانێت بچێتە ژوورەوە.": "Only an authorized Google email can log in.", "Google OAuth چالاکە": "Google OAuth enabled", "دانیشتنە چالاکەکان": "Active sessions", "ئامێرەکانی چوونەژوورەوە ببینە و بەڕێوەیانببە.": "View and manage signed-in devices.",
   "پەیوەندییە ئەرشیڤکراوەکان": "Archived conversations", "پەیام و ڕاگەیاندنی ئەرشیڤکراو": "Archived messages and announcements", "30–3650 ڕۆژ": "30–3650 days", "ڕۆژ": "days", "پاککردنەوەی خۆکار چالاک بکە": "Enable automatic cleanup", "تەنها تۆمارە کۆن و تەواوبووەکان بە پارچەی بچووک پاک دەکرێنەوە.": "Only old, completed records are cleaned in small batches.", "کاتی پاککردنەوە (UTC)": "Cleanup time (UTC)", "دوا پاککردنەوە:": "Last cleanup:", "سەرکەوتوو": "Succeeded", "لە کاردایە": "Running", "شکستی هێنا": "Failed", "هێشتا هیچ پاککردنەوەیەک ئەنجام نەدراوە.": "No cleanup has run yet.", "داتای چالاکی بزنس، پەڕەکان و کۆی ئاماری ئەنالیتیکس ناخرێنە ناو پاککردنەوە.": "Cleanup excludes active business data, pages, and aggregate analytics.", "پاککردنەوە ئێستا": "Clean now", "دووبارە هەوڵبدەوە": "Try again", "فایلی تۆمارکراو": "Registered files", "بۆشایی بەکارهاتوو": "Used space", "بۆشایی پاشەکەوتکراو": "Space saved", "فایلی بەکارنەهاتوو": "Unused files", "جۆری فایلە ڕێگەپێدراوەکان": "Allowed file formats", "زۆرترین قەبارەی فایل": "Maximum file size", "زۆرترین ڕەهەندی وێنە": "Maximum image dimensions", "کوالێتی پەستاندن": "Compression quality", "ماوەی پاراستنی فایلی بەکارنەهاتوو": "Unused file retention", "کاتژمێر": "hours", "پەستاندن و کەمکردنەوەی ڕەهەند بە خۆکار": "Automatically compress and resize images", "JPG، PNG و WebP بەبێ گۆڕینی جۆری فایل خێراتر دەکرێن.": "Optimize JPG, PNG, and WebP without changing format.", "پاککردنەوەی خۆکاری فایلی بەکارنەهاتوو": "Automatic cleanup of unused files", "تەنها فایلێک پاک دەکرێتەوە کە لە هیچ بزنس یان پەڕەیەکدا بەکارنەهاتووە.": "Only files unused by any business or page are cleaned.", "پشکنینی ناوەڕۆکی فایل و ڕەتکردنەوەی فایلە ساختەکان هەمیشە چالاکە.": "File content checks and fake-file rejection are always enabled.", "پاککردنەوەی فایلی بەکارنەهاتوو": "Clean unused files", "پاککردنەوەی داتای کۆن": "Clean old data", "هەموو تۆمارە کۆنە شیاوەکان بەپێی ماوە دیاریکراوەکان بە هەمیشەیی پاک دەکرێنەوە. داتای چالاک ناگیرێتەوە.": "Eligible old records will be permanently deleted under configured retention periods. Active data is unaffected.", "تەنها فایلە کۆنە تۆمارکراوەکان پاک دەکرێنەوە کە لە هیچ ناسنامەی بزنس، پەڕەی لینک یان داواکاری گۆڕانکارییەکدا بەکارنەهاتوون.": "Only old files unused by business profiles, Linktrees, or change requests are deleted.", "پاککردنەوە": "Clean", "پاک دەکرێتەوە…": "Cleaning…", "نەتوانرا ڕێکخستنەکانی داتا بهێنرێن": "Could not load data settings", "نەتوانرا ڕێکخستنەکانی میدیا بهێنرێن": "Could not load media settings", "ڕێکخستنەکانی ماوەی هەڵگرتن پاشەکەوت کران": "Retention settings saved", "پاشەکەوتکردن سەرکەوتوو نەبوو": "Could not save", "تۆماری کۆن پاککرایەوە": "old records cleaned", "پاککردنەوە سەرکەوتوو نەبوو": "Could not clean", "لانیکەم یەک جۆری فایل دەبێت چالاک بێت": "At least one file format must be enabled", "ڕێکخستنەکانی میدیا پاشەکەوت کران": "Media settings saved", "فایلی بەکارنەهاتوو پاککرایەوە": "unused files cleaned",
-  "ڕێکخستنەکانی تیکتۆک": "TikTok settings", "هەڵە لە بەستنەوەی TikTok Ads": "TikTok Ads connection error", "هەژماری ڕیکلامی پلاتفۆرم": "Platform ad account", "هەژماری TikTok Ads بە سەرکەوتوویی بەسترایەوە!": "TikTok Ads account connected successfully!", "Advertiser ID کۆپیکرا": "Advertiser ID copied", "Access Token یان Advertiser ID بەردەست نییە بۆ نوێکردنەوە لە تیکتۆک": "Access Token or Advertiser ID is unavailable for TikTok refresh", "دۆخ و بالانسی هەژمار بە سەرکەوتوویی لە تیکتۆک نوێکرایەوە": "Account status and balance refreshed from TikTok", "نوێکردنەوە لە تیکتۆک سەرکەوتوو نەبوو": "Could not refresh from TikTok", "وەڵام لە تیکتۆک وەرنەگیرا": "No response from TikTok", "نوێکردنەوەی هەژمار لە تیکتۆک سەرکەوتوو نەبوو": "Could not update account from TikTok", "هەژماری TikTok Ads پچڕێنرا": "TikTok Ads account disconnected", "بەستنەوە و بەڕێوەبردنی هەژماری ڕیکلامی تیکتۆک بۆ بەڕێوەبردنی کەمپەینەکانی پلاتفۆرم.": "Connect and manage a TikTok ad account for platform campaigns.", "نوێکردنەوەی دۆخی هەژمار": "Refresh account status", "نوێکردنەوە": "Refresh", "زانیارییەکانی هەژماری بەستراوە": "Connected account details", "بەستنەوەی هەژمار": "Connect account", "١ لە ١ هەژمار": "1 of 1 accounts", "تەنها ١ هەژماری ڕیکلام بەستراوەتەوە (سنووری دیاریکراو: تەنها ١ هەژمار).": "Only one ad account is connected (limit: one account).", "تەنها ١ هەژماری ڕیکلامی تیکتۆک دەتوانرێت بۆ پلاتفۆرم ببەسترێتەوە.": "Only one TikTok ad account can be connected to the platform.", "گۆڕینی هەژمار": "Change account", "پچڕاندنی پەیوەندی ئەم هەژمارە": "Disconnect this account", "پچڕاندن": "Disconnect", "بەستنەوەی ١ هەژماری ڕیکلام لە ڕێگەی مۆدال": "Connect one ad account", "بەستنەوە بە TikTok Ads": "Connect to TikTok Ads", "چالاکە": "Active", "کۆپیکرا!": "Copied!", "کۆپیکردنی ID": "Copy ID", "بالانس:": "Balance:", "هیچ هەژمارێکی ڕیکلامی تیکتۆک نەبەستراوەتەوە": "No TikTok ad account connected", "هەژماری ڕیکلامەکەت ببەستەرەوە بۆ بەڕێوەبردنی ڕیکلام و کەمپەینەکان. تەنها ١ هەژمار پشتیوانی دەکرێت.": "Connect an ad account to manage ads and campaigns. Only one account is supported.", "بەستنەوە بە تیکتۆک": "Connect to TikTok", "هەژماری ڕیکلام بە سەرکەوتوویی بەسترایەوە": "Ad account connected successfully", "پچڕاندنی هەژماری ڕیکلامی تیکتۆک": "Disconnect TikTok ad account", "ئایا دڵنیایت لە پچڕاندنی پەیوەندیی ئەم هەژمارە لە پلاتفۆرم؟ پچڕاندنی ئەم هەژمارە پەیوەندی نێوان پلاتفۆرم و TikTok Marketing API دەپچڕێنێت.": "Disconnect this account from the platform? This will end the connection to TikTok Marketing API.", "تکایە Advertiser ID و Access Token بنووسە": "Enter Advertiser ID and Access Token", "هەژماری": "Account", "بە سەرکەوتوویی بەسترایەوە!": "Connected successfully!", "پەیوەندی سەرکەوتوو نەبوو": "Connection failed", "تکایە دڵنیابە لە دروستی زانیارییەکان": "Check that the details are correct", "هەڵە لە پەیوەندی بە تیکتۆک": "TikTok connection error", "تکایە دووبارە هەوڵبدەرەوە": "Please try again", "تکایە TikTok App ID بنووسە": "Enter TikTok App ID", "بەستنەوەی هەژماری تیکتۆک (TikTok Ads)": "Connect TikTok account (TikTok Ads)", "شێوازی بەستنەوەی هەژمارەکەت هەڵبژێرە بۆ بەڕێوەبردنی کەمپەین و بینینی ئامارەکان.": "Choose how to connect your account to manage campaigns and view analytics.", "پشکنین و بەستنەوە...": "Verifying and connecting...", "تێست و بەستنەوەی هەژمار": "Test and connect account", "دەبەسترێتەوە...": "Connecting...", "بەستنەوە لە تیکتۆک": "Connect via TikTok", "تۆکن و ناسنامەی ڕاستەوخۆ": "Direct token and ID", "ڕێگەی فەرمی (OAuth 2.0)": "Official method (OAuth 2.0)", "شێوازی خێرا و ڕاستەوخۆ بە Access Token": "Quick direct method using an Access Token", "دەتوانیت Access Token لە بەشی TikTok Developer Portal یان App Details کۆپی بکەیت و ڕاستەوخۆ پەیوەست ببی بە Marketing API v2.0.": "Copy an Access Token from TikTok Developer Portal or App Details and connect directly to Marketing API v2.0.", "Advertiser ID (ناسنامەی هەژماری ڕیکلام)": "Advertiser ID (ad account ID)", "ژمارەی هەژمارەکەت لە تیکتۆک": "Your TikTok account number", "نموونە: 7123456789012345678": "Example: 7123456789012345678", "تۆکنی هەمیشەیی تیکتۆک بۆ ئەپەکەت": "Long-term TikTok access token for your app", "Access Token لێرە بنووسە...": "Enter Access Token here...", "Business Center ID (ئارەزوومەندانە)": "Business Center ID (optional)", "ناسنامەی Business Center ئەگەر هەبێت": "Business Center ID, if available", "نموونە: 7123456789012345679": "Example: 7123456789012345679", "ئەگەر هەژمارەکەت سەر بە Business Center بێت، دەتوانیت لێرە بینوسیت": "If your account belongs to a Business Center, enter its ID here", "Advertiser redirect URL (بۆ دانان لە TikTok Developer Portal):": "Advertiser redirect URL (for TikTok Developer Portal):", "TikTok App ID لێرە بنووسە...": "Enter TikTok App ID here...", "TikTok App Secret لێرە بنووسە...": "Enter TikTok App Secret here...",
+  "ڕێکخستنەکانی تیکتۆک": "TikTok settings", "نوێکردنەوە": "Refresh", "پەیوەندی سەرکەوتوو نەبوو": "Connection failed", 
   "بارکردنی ئاگادارییەکان سەرکەوتوو نەبوو": "Could not load notifications", "هۆکاری ڕەتکردنەوە": "Reason for rejection", "داواکاری پەسەندکرا": "Request approved", "داواکاری ڕەتکرایەوە": "Request rejected", "پێداچوونەوەی داواکاری سەرکەوتوو نەبوو": "Could not review request", "ئاگادارییەکانی پلاتفۆرم": "Platform notifications", "ئاگادارییەکان": "Notifications", "بابەتی نەخوێندراو": "Unread items", "سڕینەوەی هەموو ئاگادارییەکان": "Delete all notifications", "داخستن": "Close", "هەمووی خوێندراوەتەوە": "Mark all as read", "سڕینەوە": "Delete", "هیچ ئاگادارییەک نییە": "No notifications", "کاتێک ئاگادارییەکی نوێ هات، لێرەدا دەردەکەوێت": "New notifications appear here", "بینین": "View", "وەڵامدانەوە": "Reply", "نوێکردنەوە سەرکەوتوو نەبوو": "Could not update", "سڕینەوە سەرکەوتوو نەبوو": "Could not delete", "سڕینەوەی هەمووی سەرکەوتوو نەبوو": "Could not delete all", "پەسەندکردنە چاوەڕوانەکان": "Pending approvals", "خانەکان:": "Fields:", "هیچ": "None", "ڕەتکردنەوە": "Reject", "پەسەندکردن": "Approve",
 };
 

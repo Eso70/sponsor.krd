@@ -60,8 +60,6 @@ import { enqueueImageUpload } from "@/lib/api/enqueue-image-upload";
 import { StatCardGrid } from "@/components/shared/StatCardGrid";
 import { platformLoadingCopy } from "@/features/platform-admin/i18n/loading-copy";
 import { BusinessTikTokPixelConfigPage } from "@/features/analytics/components/BusinessTikTokPixelConfigPage";
-import { PlatformTikTokAdAccountTab } from "@/features/campaigns/components/PlatformTikTokAdAccountTab";
-import { TbBrandTiktok } from "react-icons/tb";
 import { ThemeProvider } from "@/lib/contexts/ThemeProvider";
 import { DASHBOARD_PAGE_LABELS } from "@/components/shared/dashboard-page-labels";
 import {
@@ -85,7 +83,6 @@ type Tab =
   | "retention"
   | "media"
   | "tiktok"
-  | "tiktok-ads"
   | "subdomains"
   | "form-messages";
 
@@ -152,11 +149,6 @@ const tabs = [
     label: DASHBOARD_PAGE_LABELS.tiktokSettings,
     icon: Radio,
   },
-  {
-    id: "tiktok-ads" as const,
-    label: "هەژماری ڕیکلامی تیکتۆک",
-    icon: TbBrandTiktok,
-  },
 ];
 
 export function PlatformSettingsPage() {
@@ -172,12 +164,7 @@ export function PlatformSettingsPage() {
   useEffect(() => {
     localeRef.current = locale;
   }, [locale]);
-  const [tab, setTab] = useState<Tab>(() =>
-    typeof window !== "undefined" &&
-    new URLSearchParams(window.location.search).get("tab") === "tiktok-ads"
-      ? "tiktok-ads"
-      : "general",
-  );
+  const [tab, setTab] = useState<Tab>("general");
   const [sponsorKrdName, setSponsorKrdName] = useState("Sponsor.krd");
   const [accentColor, setAccentColor] = useState(SPONSOR_KRD_ACCENT_VALUE);
   const [showColorPicker, setShowColorPicker] = useState(false);
@@ -627,13 +614,6 @@ export function PlatformSettingsPage() {
       ),
       icon: Radio,
     },
-    "tiktok-ads": {
-      title: t("هەژماری ڕیکلامی تیکتۆک"),
-      description: t(
-        "بەستنەوە و بەڕێوەبردنی هەژماری ڕیکلامی پلاتفۆرم لە تیکتۆک.",
-      ),
-      icon: TbBrandTiktok,
-    },
   };
 
   const meta = tabMeta[tab];
@@ -719,12 +699,6 @@ export function PlatformSettingsPage() {
                   : undefined
             }
           />
-        </ThemeProvider>
-      )}
-
-      {tab === "tiktok-ads" && (
-        <ThemeProvider websiteColor={accentColor}>
-          <PlatformTikTokAdAccountTab />
         </ThemeProvider>
       )}
 

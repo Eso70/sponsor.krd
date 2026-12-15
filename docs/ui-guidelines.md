@@ -1172,7 +1172,7 @@ the compatibility fallback.
 
 
 Stat cards use one horizontal Linktree-inspired layout everywhere, including
-nested settings and campaign metrics. Customize color, icon, action, context and
+nested settings. Customize color, icon, action, context and
 compact size through StatCard props; do not create alternative metric shells.
 StatCardFrame and shared color tokens are the single design source for resolved
 cards and SkeletonStatCard. Pending icon, value, caption, context and action
