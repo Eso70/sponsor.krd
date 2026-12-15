@@ -1097,8 +1097,8 @@ export class BusinessAdministrationService {
 
   private async exportLinktreePages(id: string, includeDefault: boolean) {
     const pagesRes = await this.databaseService.query<ExportedLinktreeRow>(
-      `SELECT id, name, subtitle, subtitle_color, description, seo_name, uid, image,
-              background_color, footer_text, footer_phone, footer_hidden, template_key,
+      `SELECT id, headline AS name, slogan AS subtitle, slogan_color AS subtitle_color,
+              description, seo_name, uid, logo AS image, background_color, footer_text, footer_phone, footer_hidden, template_key,
               template_config, whatsapp_modal_enabled, status, is_default,
                is_pinned, is_archived, archived_at, created_at, updated_at
        FROM linktrees

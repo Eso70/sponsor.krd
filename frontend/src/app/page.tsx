@@ -7,7 +7,6 @@ import { HomeLanding } from "@/components/home/HomeLanding";
 import { PlatformOrganizationStructuredData } from "@/components/public/PlatformOrganizationStructuredData";
 import { fetchBusinessHomepage, publicRequestContext } from "@/lib/public/public-page.server";
 import { BusinessLanding } from "@/components/business/BusinessLanding";
-import { SPONSOR_KRD_ACCENT_COLOR } from "@/lib/sponsor-krd-theme";
 import { BusinessServiceUnavailablePage } from "@/components/error-pages/BusinessServiceUnavailablePage";
 import { BusinessGatewayTimeoutPage } from "@/components/error-pages/BusinessGatewayTimeoutPage";
 import { businessTabTitle } from "@/lib/utils/tab-title";
@@ -118,7 +117,5 @@ export async function generateMetadata() {
     },
     twitter: { card: "summary", title: "Sponsor.krd", description: rootPublicCopy[rootLocale].metadataDescription, images: [SPONSOR_KRD_APP_ICON] },
     description: rootPublicCopy[rootLocale].metadataDescription,
-
-    themeColor: SPONSOR_KRD_ACCENT_COLOR,
   };
 }

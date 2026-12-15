@@ -13,7 +13,6 @@
     "target": "ES2023",
     "sourceMap": true,
     "outDir": "./dist",
-    "baseUrl": "./",
     "incremental": true,
     // DTO and entity fields are populated by class-transformer rather than by
     // a constructor, so definite-assignment analysis cannot see them. This is

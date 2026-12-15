@@ -462,6 +462,48 @@ describe('BusinessAdministrationService', () => {
     ).toBe(false);
   });
 
+  it('exports Linktrees from the renamed content columns using the backup field names', async () => {
+    const businessId = '10000000-0000-4000-8000-000000000001';
+    const page = {
+      id: '60000000-0000-4000-8000-000000000001',
+      name: 'Acme',
+      subtitle: 'Slogan',
+      subtitle_color: '#111111',
+      image: null,
+      seo_name: 'acme',
+      uid: 'acme',
+      is_default: true,
+    };
+    const query = jest.fn(async (sql: string) => {
+      if (sql.includes('FROM businesses WHERE id=$1')) {
+        return { rows: [{ id: businessId, username: 'acme' }] };
+      }
+      if (sql.includes('FROM linktrees')) return { rows: [page] };
+      return { rows: [] };
+    });
+    const service = new BusinessAdministrationService(
+      { query } as unknown as DatabaseService,
+      {} as unknown as RedisService,
+      { readUploadedAsset: jest.fn() } as unknown as StorageService,
+    );
+
+    const exported = await service.exportBusiness(businessId);
+
+    const linktreeSql = query.mock.calls
+      .map(([sql]) => sql)
+      .find((sql) => sql.includes('FROM linktrees'));
+    expect(linktreeSql).toEqual(expect.stringContaining('headline AS name'));
+    expect(linktreeSql).toEqual(expect.stringContaining('slogan AS subtitle'));
+    expect(linktreeSql).toEqual(
+      expect.stringContaining('slogan_color AS subtitle_color'),
+    );
+    expect(linktreeSql).toEqual(expect.stringContaining('logo AS image'));
+    expect(linktreeSql).not.toMatch(/SELECT id, name,/);
+    expect(exported.linktrees).toEqual([
+      { ...page, links: [], whatsapp_questions: [] },
+    ]);
+  });
+
   it('exports and reimports the page-header businesses collection format', async () => {
     const query = jest.fn().mockResolvedValue({
       rows: [
