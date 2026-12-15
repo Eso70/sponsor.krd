@@ -194,4 +194,38 @@ describe("API proxy redirects", () => {
     expect(upstream).not.toHaveBeenCalled();
     expect(resolveDomain).not.toHaveBeenCalled();
   });
+  const thirtyMegabytes = String(30 * 1024 * 1024);
+  function platformUpload(path: string[]) {
+    vi.stubEnv("NEXT_PUBLIC_ROOT_DOMAIN", "sponsor.krd");
+    return POST(
+      new NextRequest(`https://sponsor.krd/api/${path.join("/")}`, {
+        method: "POST",
+        body: "{}",
+        headers: {
+          host: "sponsor.krd",
+          origin: "https://sponsor.krd",
+          cookie: "platform_admin_session=token",
+          "content-length": thirtyMegabytes,
+        },
+      }),
+      { params: Promise.resolve({ path }) },
+    );
+  }
+  it.each([
+    [["platform", "businesses", "import"]],
+    [["platform", "businesses", "business-1", "linktrees-import"]],
+  ])("accepts full backups above the image limit on %j", async (path) => {
+    const upstream = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response("{}", { status: 200 }));
+    const response = await platformUpload(path);
+    expect(response.status).toBe(200);
+    expect(upstream).toHaveBeenCalledTimes(1);
+  });
+  it("keeps the image limit for every other upload", async () => {
+    const upstream = vi.spyOn(globalThis, "fetch");
+    const response = await platformUpload(["platform", "settings", "logo"]);
+    expect(response.status).toBe(413);
+    expect(upstream).not.toHaveBeenCalled();
+  });
 });

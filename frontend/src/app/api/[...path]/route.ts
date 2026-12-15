@@ -1,13 +1,18 @@
 ﻿import { NextRequest, NextResponse } from "next/server";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
-const configuredMaxFileSizeMb = Number(process.env.MAX_FILE_SIZE_MB || 10);
-const MAX_REQUEST_BYTES =
-  (Number.isFinite(configuredMaxFileSizeMb) && configuredMaxFileSizeMb > 0
-    ? configuredMaxFileSizeMb
-    : 10) *
-  1024 *
-  1024;
+function megabytes(value: string | undefined, fallback: number): number {
+  const parsed = Number(value || fallback);
+  return (Number.isFinite(parsed) && parsed > 0 ? parsed : fallback) * 1024 * 1024;
+}
+const MAX_REQUEST_BYTES = megabytes(process.env.MAX_FILE_SIZE_MB, 10);
+// Full backups embed every uploaded image, so only the platform backup-import
+// routes accept the larger limit; multipart framing gets a 1 MB allowance.
+const MAX_BACKUP_IMPORT_BYTES =
+  megabytes(process.env.BACKUP_IMPORT_MAX_MB, 100) + 1024 * 1024;
+const BACKUP_IMPORT_PATH =
+  /^\/api\/platform\/businesses\/(?:import|[^/]+\/linktrees-import)$/;
+const BACKUP_IMPORT_TIMEOUT_MS = 300_000;
 import {
   isAuthenticatedMutation,
   hasAuthenticatedSessionCookie,
@@ -110,8 +115,13 @@ async function proxyRequest(
       );
     }
   }
+  const isBackupImport =
+    request.method === "POST" && BACKUP_IMPORT_PATH.test(normalizedPath);
+  const maxRequestBytes = isBackupImport
+    ? MAX_BACKUP_IMPORT_BYTES
+    : MAX_REQUEST_BYTES;
   const contentLength = Number(request.headers.get("content-length"));
-  if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) {
+  if (Number.isFinite(contentLength) && contentLength > maxRequestBytes) {
     return payloadTooLargeResponse();
   }
 
@@ -157,7 +167,7 @@ async function proxyRequest(
   // Forward body for non-GET/HEAD requests
   if (request.method !== "GET" && request.method !== "HEAD") {
     const body = await request.arrayBuffer();
-    if (body.byteLength > MAX_REQUEST_BYTES) {
+    if (body.byteLength > maxRequestBytes) {
       return payloadTooLargeResponse();
     }
     fetchOptions.body = body;
@@ -170,7 +180,11 @@ async function proxyRequest(
     pathname.startsWith("/api/platform/auth/");
   const timeout = setTimeout(
     () => controller.abort(),
-    isAuthenticationRequest ? 8_000 : 30_000,
+    isAuthenticationRequest
+      ? 8_000
+      : isBackupImport
+        ? BACKUP_IMPORT_TIMEOUT_MS
+        : 30_000,
   );
 
   try {

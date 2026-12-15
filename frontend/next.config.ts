@@ -36,6 +36,11 @@ const getAllowedDevOrigins = (): string[] => {
   return [...new Set([...defaults, ...envOrigins])];
 };
 
+const backupImportMaxMb = (): number => {
+  const parsed = Number(process.env.BACKUP_IMPORT_MAX_MB || 100);
+  return Number.isFinite(parsed) && parsed > 0 ? Math.ceil(parsed) : 100;
+};
+
 const nextConfig: NextConfig = {
   // Standard Next.js configuration
   reactStrictMode: true,
@@ -99,6 +104,10 @@ const nextConfig: NextConfig = {
   // Experimental features for performance
   experimental: {
     optimizePackageImports: ["lucide-react", "react-icons"],
+    // proxy.ts runs for /api/*, and Next truncates bodies it buffers beyond
+    // this size. Full backups exceed the 10 MB default; the API route still
+    // enforces the image limit everywhere except platform backup imports.
+    proxyClientMaxBodySize: `${backupImportMaxMb() + 1}mb`,
   },
 
   // Headers for security, CORS, and NO CACHING

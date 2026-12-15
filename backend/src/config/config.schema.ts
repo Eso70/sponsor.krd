@@ -22,6 +22,8 @@ export const configValidationSchema = Joi.object({
   CORS_ORIGIN: Joi.string().default('http://localhost:3011'),
   UPLOAD_DIR: Joi.string().optional(),
   MAX_FILE_SIZE_MB: Joi.number().default(10),
+  // Full backups embed every uploaded image, so they outgrow the image limit.
+  BACKUP_IMPORT_MAX_MB: Joi.number().integer().min(1).max(500).default(100),
   PLATFORM_ADMIN_USERNAME: Joi.string().allow('').optional(),
   PLATFORM_ADMIN_NAME: Joi.string().allow('').optional(),
   PLATFORM_ADMIN_EMAIL: Joi.string().email().lowercase().allow('').optional(),

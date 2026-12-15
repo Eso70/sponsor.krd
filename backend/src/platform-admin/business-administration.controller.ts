@@ -13,7 +13,9 @@ import {
   Req,
   Res,
   BadRequestException,
+  PayloadTooLargeException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import {
   BusinessAdministrationService,
   type BusinessBackup,
@@ -44,7 +46,37 @@ export class BusinessAdministrationController {
     private readonly storageService: StorageService,
     private readonly sessionService: SessionService,
     private readonly impersonationService: ImpersonationService,
+    private readonly configService: ConfigService,
   ) {}
+
+  /**
+   * Backups embed every uploaded image as base64, so they use their own size
+   * limit instead of the image-upload limit registered with the plugin.
+   * Returns undefined when the request carries no file.
+   */
+  private async readBackupJson(req: FastifyRequest): Promise<unknown> {
+    const maxMb = this.configService.get<number>('BACKUP_IMPORT_MAX_MB', 100);
+    const data = await req.file({
+      limits: { fileSize: maxMb * 1024 * 1024, files: 1 },
+    });
+    if (!data) return undefined;
+    let raw: Buffer;
+    try {
+      raw = await data.toBuffer();
+    } catch (error) {
+      if ((error as { code?: string }).code === 'FST_REQ_FILE_TOO_LARGE') {
+        throw new PayloadTooLargeException(
+          `The backup file exceeds the ${maxMb} MB import limit`,
+        );
+      }
+      throw error;
+    }
+    try {
+      return JSON.parse(raw.toString('utf8'));
+    } catch {
+      throw new BadRequestException('The selected file is not valid JSON');
+    }
+  }
 
   private firstHeaderValue(value: string | string[] | undefined): string {
     const first = Array.isArray(value) ? value[0] : value;
@@ -276,15 +308,9 @@ export class BusinessAdministrationController {
     @Param('id') id: string,
     @Req() req: FastifyRequest,
   ) {
-    const data = await req.file();
-    if (!data) return { success: false, message: 'No backup file provided' };
-    const raw = (await data.toBuffer()).toString('utf8');
-    let backup: unknown;
-    try {
-      backup = JSON.parse(raw);
-    } catch {
-      throw new BadRequestException('The selected file is not valid JSON');
-    }
+    const backup = await this.readBackupJson(req);
+    if (backup === undefined)
+      return { success: false, message: 'No backup file provided' };
     const result =
       await this.businessAdministrationService.importBusinessLinktrees(
         id,
@@ -320,14 +346,9 @@ export class BusinessAdministrationController {
   )
   @HttpCode(HttpStatus.OK)
   async importBusiness(@Req() req: FastifyRequest) {
-    const data = await req.file();
-    if (!data) return { success: false, message: 'No backup file provided' };
-    let backup: unknown;
-    try {
-      backup = JSON.parse((await data.toBuffer()).toString('utf8'));
-    } catch {
-      throw new BadRequestException('The selected file is not valid JSON');
-    }
+    const backup = await this.readBackupJson(req);
+    if (backup === undefined)
+      return { success: false, message: 'No backup file provided' };
     const document = backup as { format?: unknown };
     const result =
       document?.format === 'sponsor-krd-businesses'

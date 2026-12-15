@@ -1546,6 +1546,77 @@ export class BusinessAdministrationService {
     };
   }
 
+  /**
+   * Each business imports in its own transaction, so owner and login-identity
+   * conflicts must be found before the first write; otherwise a later
+   * conflict leaves the earlier businesses imported and the backup can no
+   * longer be retried.
+   */
+  private async assertBackupAccountsAvailable(documents: BusinessBackup[]) {
+    const accounts = documents.map((document) => ({
+      username: toText(asRecord(document.business).username),
+      owner: asRecord(document.owner),
+      identity: asRecord(document.identity),
+    }));
+    const ownerIds = accounts
+      .map((account) => toText(account.owner.id))
+      .filter((id) => UUID_PATTERN.test(id));
+    const ownerEmails = accounts
+      .map((account) => toText(account.owner.email).trim().toLowerCase())
+      .filter(Boolean);
+    const identities = accounts.filter(
+      (account) =>
+        UUID_PATTERN.test(toText(account.identity.id)) &&
+        toText(account.identity.provider) &&
+        toText(account.identity.provider_subject),
+    );
+    const [users, logins] = await Promise.all([
+      this.databaseService.query<{ id: string; email: string }>(
+        `SELECT id::text, lower(email) AS email FROM users
+         WHERE id=ANY($1::uuid[]) OR lower(email)=ANY($2::text[])`,
+        [ownerIds, ownerEmails],
+      ),
+      this.databaseService.query<{
+        id: string;
+        provider: string;
+        provider_subject: string;
+      }>(
+        `SELECT id::text, provider, provider_subject FROM user_identities
+         WHERE id=ANY($1::uuid[])
+            OR (provider, provider_subject) IN (
+              SELECT * FROM unnest($2::text[], $3::text[]))`,
+        [
+          identities.map((account) => toText(account.identity.id)),
+          identities.map((account) => toText(account.identity.provider)),
+          identities.map((account) =>
+            toText(account.identity.provider_subject),
+          ),
+        ],
+      ),
+    ]);
+    const blocked = accounts
+      .filter(
+        (account) =>
+          users.rows.some(
+            (user) =>
+              user.id === toText(account.owner.id) ||
+              user.email === toText(account.owner.email).trim().toLowerCase(),
+          ) ||
+          logins.rows.some(
+            (login) =>
+              login.id === toText(account.identity.id) ||
+              (login.provider === toText(account.identity.provider) &&
+                login.provider_subject ===
+                  toText(account.identity.provider_subject)),
+          ),
+      )
+      .map((account) => account.username);
+    if (blocked.length) {
+      throw new ConflictException(
+        `The owner account or Google login already exists for: ${blocked.join(', ')}. Nothing was imported.`,
+      );
+    }
+  }
   async importBusinesses(backup: BusinessesBackup) {
     if (
       !backup ||
@@ -1604,6 +1675,7 @@ export class BusinessAdministrationService {
         'One or more businesses in this backup already exist',
       );
     }
+    await this.assertBackupAccountsAvailable(documents);
     const imported = [];
     for (const document of documents) {
       imported.push(await this.importBusiness(document));

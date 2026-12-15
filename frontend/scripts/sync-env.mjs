@@ -47,6 +47,8 @@ const FRONTEND_KEYS = [
   // Server-only: upload passthrough route.
   "UPLOAD_DIR",
   "MAX_FILE_SIZE_MB",
+  // Server-only: platform backup-import body limit (proxy and API route).
+  "BACKUP_IMPORT_MAX_MB",
   // Server-only: response headers and dev-server origin allowlist.
   "CORS_ALLOWED_ORIGINS",
   "ALLOWED_DEV_ORIGINS",

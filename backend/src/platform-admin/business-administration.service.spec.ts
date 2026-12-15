@@ -504,6 +504,40 @@ describe('BusinessAdministrationService', () => {
     ]);
   });
 
+  it('refuses a businesses backup before any write when an owner already exists', async () => {
+    const document = (index: number, email: string) => ({
+      format: 'sponsor-krd-business' as const,
+      version: 1 as const,
+      business: {
+        id: `10000000-0000-4000-8000-00000000000${index}`,
+        username: `business-${index}`,
+        subdomain: `business-${index}`,
+      },
+      owner: { id: `20000000-0000-4000-8000-00000000000${index}`, email },
+      identity: {},
+      linktrees: [],
+    });
+    const query = jest.fn(async (sql: string) =>
+      sql.includes('FROM users')
+        ? { rows: [{ id: 'local-user', email: 'taken@example.com' }] }
+        : { rows: [] },
+    );
+    const service = buildService(query);
+    const importSpy = jest.spyOn(service, 'importBusiness');
+
+    await expect(
+      service.importBusinesses({
+        format: 'sponsor-krd-businesses',
+        version: 1,
+        businesses: [
+          document(1, 'free@example.com'),
+          document(2, 'Taken@Example.com'),
+        ],
+      }),
+    ).rejects.toThrow('already exists for: business-2. Nothing was imported.');
+    expect(importSpy).not.toHaveBeenCalled();
+  });
+
   it('exports and reimports the page-header businesses collection format', async () => {
     const query = jest.fn().mockResolvedValue({
       rows: [

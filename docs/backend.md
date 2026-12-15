@@ -557,7 +557,13 @@ the runtime directory. When `UPLOAD_DIR` is overridden, use an absolute path
 and provide the same value to both backend and frontend processes.
 
 Upload validation and optimization use the configured platform media policy.
-The backend multipart hard limit is `MAX_FILE_SIZE_MB`. The current storage
+The backend multipart hard limit is `MAX_FILE_SIZE_MB`. Platform business
+backup imports (`POST /api/platform/businesses/import` and
+`/:id/linktrees-import`) embed every image as base64, so only those routes use
+`BACKUP_IMPORT_MAX_MB` (default 100) in the backend, the Next.js API route and
+the proxy body buffer (`proxyClientMaxBodySize`). A businesses backup checks
+every business, owner account and Google login for conflicts before the first
+write, so a rejected backup imports nothing and can be retried. The current storage
 driver is local filesystem storage; no S3, R2, MinIO, or CDN driver is
 implemented. See [docs/security.md](security.md#upload-validation) for the
 file-content and path-safety validation this goes through.
@@ -629,6 +635,7 @@ for exactly what each key protects.
 | `ROOT_DOMAIN`             | Root domain used by backend tenancy, API URLs, and CORS fallback                                  |
 | `PLATFORM_ADMIN_PATH`     | Private root-domain console path; at least 20 letters, digits, `_`, or `-` after trimming slashes |
 | `MAX_FILE_SIZE_MB`        | Backend multipart hard limit; default `10`                                                        |
+| `BACKUP_IMPORT_MAX_MB`    | Platform backup-import limit (backend, frontend proxy); default `100`, maximum `500`              |
 | `UPLOAD_DIR`              | Optional local-storage root override                                                              |
 
 `NEXT_PUBLIC_APP_NAME` was removed from `.env.example`; it is not read by the
